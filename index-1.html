@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="Augustine Njoku, early-career product manager in Lagos. Case studies in user research, MVP scoping and product requirements.">
+<title>Augustine Njoku | Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark light;
+  --bg:#050b18;
+  --surface:#0a1426;
+  --surface-2:#0e1a30;
+  --bar:rgba(5,11,24,.86);
+  --line:#18253f;
+  --text:#dbe3f2;
+  --muted:#93a0ba;
+  --accent:#4d94ff;
+  --on-accent:#04122b;
+  --chip-bg:#0f2347;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f7fc;
+    --surface:#ffffff;
+    --surface-2:#eef3fb;
+    --bar:rgba(244,247,252,.9);
+    --line:#d5deee;
+    --text:#142039;
+    --muted:#4b5a78;
+    --accent:#1a5fd0;
+    --on-accent:#ffffff;
+    --chip-bg:#e3ecfb;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:400 1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 1.25rem;position:relative;z-index:1}
+main{position:relative;z-index:1;padding-bottom:3rem}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,7vw,2.9rem);letter-spacing:-.01em}
+h2{font-size:1.55rem;margin:3.25rem 0 1rem;scroll-margin-top:5rem}
+h3{font-size:1.15rem;margin:0 0 .4rem}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1rem;padding-left:1.25rem}
+li{margin-bottom:.35rem}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.muted{color:var(--muted)}
+.lead{font-size:1.12rem}
+
+/* header */
+.bar{position:sticky;top:0;z-index:10;background:var(--bar);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1.25rem;padding-top:.75rem;padding-bottom:.75rem}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.25rem;color:var(--accent);text-decoration:none}
+.bar nav{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:.2rem 0;border-bottom:2px solid transparent}
+.bar nav a:hover{color:var(--text)}
+.bar nav a[aria-current="page"]{color:var(--text);border-bottom-color:var(--accent)}
+
+/* views */
+.view{display:none}
+.view.is-active{display:block}
+.hero{padding:3rem 0 .5rem}
+.hero h1{margin-bottom:1rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.1rem;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--accent);line-height:1.2}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--ghost{color:var(--accent);background:transparent}
+
+/* cards */
+.stack{display:grid;gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:1.1rem 1.2rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card--link{display:block;color:inherit;text-decoration:none}
+.card--link:hover{background:var(--surface-2)}
+.card--link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.12rem .55rem;border-radius:4px;background:var(--chip-bg);color:var(--accent);margin:0 .35rem .45rem 0}
+.crit{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.crit-label{font-size:.85rem;font-weight:600;color:var(--accent);margin:0 0 .4rem}
+.crit ul{list-style:none;padding:0;margin:0}
+.crit li{position:relative;padding-left:1.4rem;font-size:.95rem;color:var(--muted)}
+.crit li::before{content:"\2192";position:absolute;left:0;color:var(--accent)}
+.meta{font-size:.9rem;color:var(--muted);margin-bottom:.6rem}
+
+/* facts */
+.facts{display:grid;gap:0;margin:1.5rem 0 0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.facts div{padding:.7rem 1rem;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-size:.85rem;color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+
+/* jump list */
+.jump{margin:1.75rem 0 0;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.jump p{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
+.jump ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.jump li{margin:0}
+
+/* rows */
+.rows{margin:0 0 1rem;padding:0;list-style:none}
+.rows li{padding:.85rem 0;border-top:1px solid var(--line);margin:0}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows strong{display:block}
+.rows .val{color:var(--accent);font-weight:600}
+
+/* steps */
+.steps{list-style:none;counter-reset:step;padding:0;margin:0 0 1rem}
+.steps li{counter-increment:step;position:relative;padding:.2rem 0 .9rem 2.6rem;margin:0}
+.steps li::before{content:counter(step);position:absolute;left:0;top:.1rem;width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600}
+.steps li::after{content:"";position:absolute;left:.9rem;top:2rem;bottom:.1rem;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+
+.grid-2{display:grid;gap:1rem}
+.note{font-size:.9rem;color:var(--muted)}
+.back{display:inline-block;margin-top:2rem;font-size:.95rem;text-decoration:none}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem;background:var(--bg)}
+.anchor{scroll-margin-top:5rem}
+
+@media (min-width:640px){
+  .grid-2{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{border-top:1px solid var(--line)}
+  .facts div:nth-child(-n+2){border-top:0}
+  .facts div:nth-child(odd){border-right:1px solid var(--line)}
+  .hero{padding-top:4rem}
+}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#/">Augustine Njoku</a>
+    <nav aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/pick-and-fix" data-nav="pick-and-fix">Pick-and-Fix</a>
+      <a href="#/educenta" data-nav="educenta">Educenta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<section class="view is-active" data-view="home" aria-label="Home">
+  <div class="wrap">
+    <div class="hero">
+      <h1>I turn user research into scoped, testable products.</h1>
+      <p class="lead">I'm Augustine, an early-career product manager in Lagos. I work from user evidence to a clear MVP: research, requirements, prioritisation and the trade-offs in between. I'm currently interning at Dualcore and open to associate product manager and product operations roles.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#/projects">See my projects</a>
+        <a class="btn btn--ghost" href="mailto:njokuaugustine223@gmail.com">Email me</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/njoku-augustine-496385177" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <h2 id="experience" class="anchor">Internship briefing</h2>
+    <article class="card">
+      <h3>Product / Associate Manager Intern, Dualcore</h3>
+      <p class="meta">September 2026 to present. Solar quotation review platform, pre-launch.</p>
+      <p>I work in a cross-functional team of product managers, a project manager, designers, developers and marketing, helping take the product from scope to launch.</p>
+      <ul>
+        <li>Defined the MVP scope with the product team and contributed to the team-authored PRD.</li>
+        <li>When a stakeholder asked for an extra feature and a design change outside the PRD, I reprioritised the feature list in a team call and secured their agreement to defer it to a later release, so developers could begin the build.</li>
+        <li>Collaborated with the designer on user flows, reviewing designs in Figma.</li>
+        <li>Ran a competitive analysis and a user survey (29 responses, online and in person), using AI tools to analyse the results.</li>
+      </ul>
+      <p class="note">Details are limited because the product has not launched yet.</p>
+    </article>
+
+    <h2 id="projects" class="anchor">Projects</h2>
+    <div class="stack">
+      <a class="card card--link" href="#/pick-and-fix">
+        <h3>Pick-and-Fix</h3>
+        <p class="meta">Product requirements case study, Tech4Pride Academy</p>
+        <p>A PWA-first platform for booking technicians to repair small electronics in Lagos. Covers research, market review, MVP scope, user stories, metrics and trade-offs.</p>
+        <span class="tag">PRD</span><span class="tag">User research</span><span class="tag">MVP scoping</span>
+      </a>
+      <a class="card card--link" href="#/educenta">
+        <h3>Educenta</h3>
+        <p class="meta">Solo product case study and prototype, January to March 2026</p>
+        <p>Helps university students find videos that match their own course materials. Built from 10 student interviews, with a working prototype.</p>
+        <span class="tag">Interviews</span><span class="tag">Prioritisation</span><span class="tag">Prototype</span>
+      </a>
+    </div>
+
+    <h2 class="anchor">Background</h2>
+    <div class="stack">
+      <article class="card">
+        <h3>Administrative Support, National Youth Service Corps (NYSC)</h3>
+        <p class="meta">June 2025 to May 2026</p>
+        <ul>
+          <li>Co-led the school's Parent-Teacher Association (PTA) programme, managing and mediating disputes between parents and school directors.</li>
+          <li>Supported administrative operations, including documentation and record management.</li>
+          <li>Assisted with day-to-day office coordination.</li>
+        </ul>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Education</h3>
+          <p>University of Lagos<br>B.Sc. (Ed.) Chemistry Education, 2018 to 2024</p>
+        </article>
+        <article class="card">
+          <h3>Training</h3>
+          <ul>
+            <li>Product Management, Tech4Pride Academy</li>
+            <li>Agile and Scrum, LinkedIn Learning</li>
+            <li>Inbound Sales, HubSpot</li>
+          </ul>
+        </article>
+      </div>
+      <article class="card">
+        <h3>How I work</h3>
+        <p>Product discovery and user research, competitive analysis, MVP scoping and feature prioritisation, requirements and PRDs, user flows, stakeholder communication, Agile and Scrum.</p>
+        <p class="meta" style="margin-bottom:0">Tools: Figma (design review), Lovable, Notion, Slack, Google Forms, AI tools for research analysis.</p>
+      </article>
+    </div>
+
+    <h2 id="contact" class="anchor">Contact</h2>
+    <p>Hiring for an associate product manager or product operations role? I'd like to hear about it.</p>
+    <div class="btn-row" style="margin-top:0">
+      <a class="btn btn--primary" href="mailto:njokuaugustine223@gmail.com">njokuaugustine223@gmail.com</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/njoku-augustine-496385177" rel="noopener">LinkedIn profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PICK-AND-FIX ============ -->
+<section class="view" data-view="pick-and-fix" aria-label="Pick-and-Fix case study">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Pick-and-Fix</h1>
+      <p class="lead">A PWA-first platform that lets busy professionals in Lagos book a technician to inspect and repair small electronics, with ratings, visible expertise and an upfront inspection fee to build trust.</p>
+      <dl class="facts">
+        <div><dt>Platform</dt><dd>Progressive web app, installable from the browser</dd></div>
+        <div><dt>Market</dt><dd>Lagos, Nigeria</dd></div>
+        <div><dt>MVP devices</dt><dd>TVs, printers and computers</dd></div>
+        <div><dt>Context</dt><dd>Tech4Pride Academy product management project</dd></div>
+        <div><dt>Role</dt><dd>Author of the research and PRD</dd></div>
+        <div><dt>Stage</dt><dd>Concept with product requirements</dd></div>
+      </dl>
+      <nav class="jump" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#/pick-and-fix" data-jump="pf-problem">Problem</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-market">Market</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-users">Users</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-research">Research</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-scope">MVP scope</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-stories">User stories</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-metrics">Metrics</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-decisions">Decisions</a></li>
+          <li><a href="#/pick-and-fix" data-jump="pf-risks">Risks</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <h2 id="pf-problem">Problem and opportunity</h2>
+    <p>Busy professionals in Lagos have no dependable way to get a faulty device repaired. Most repairs run through personal referrals, WhatsApp contacts or walk-in shops, with unclear pricing and little accountability when something goes wrong.</p>
+    <p>In 10 informal conversations with busy Lagos professionals, three themes kept returning: whether the technician can be trusted, how quickly they respond, and whether the price is clear before work starts.</p>
+    <p>The opportunity is to specialise. Current home-service platforms are generalists. A focused product for appliance and electronics repair can concentrate on what customers asked for: trust, a clear price and accountability.</p>
+
+    <h2 id="pf-market">Market and competition</h2>
+    <p>No credible market-size figure for Lagos repair turned up in the sources reviewed, so this case study does not rely on one. The evidence does show that existing players are generalists and that earlier entrants struggled with trust and pricing.</p>
+    <div class="stack">
+      <article class="card">
+        <h3><a href="https://techpoint.africa/insight/fast-forward-backs-clickafix/" rel="noopener">Clickafix</a></h3>
+        <p class="meta">Techpoint, September 2023</p>
+        <p>Home services including plumbing, electrical, HVAC, carpentry and kitchen appliances, sold as an annual subscription of ₦24,000 that covers workmanship only. Materials are paid separately.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://techpoint.africa/insight/fast-forward-backs-clickafix/" rel="noopener">Eden Life</a></h3>
+        <p class="meta">Techpoint, September 2023</p>
+        <p>Subscription home services, launched in 2019, averaging about ₦42,000 per month.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://guardian.ng/?p=2870898" rel="noopener">Wrkman</a></h3>
+        <p class="meta">The Guardian, November 2026</p>
+        <p>Online home-service platform positioned on reliable, accountable delivery. No pricing found.</p>
+      </article>
+    </div>
+    <p style="margin-top:1.25rem"><strong>Key risk.</strong> <a href="https://techpoint.africa/insight/fast-forward-backs-clickafix/" rel="noopener">Techpoint</a> reports that VConnect, KeyaHelp and Findworka failed or pivoted, because vetting providers and agreeing a fair price is hard. Clickafix's co-founder also notes that customers take time to trust a new company. Trust is the central product problem, not a feature.</p>
+    <p><strong>Repair over replacement.</strong> <a href="https://blog.slot.ng/home-appliance-prices-in-nigeria-2026" rel="noopener">SLOT</a> (August 2026) puts home appliance prices at about ₦75,000 for a 20L microwave and over ₦700,000 for a large double-door fridge. High replacement costs favour repair. The MVP starts with smaller devices, where the same logic is a hypothesis still to be tested.</p>
+    <p><strong>Position.</strong> Pick-and-Fix is a specialist for electronics repair. It competes on a visible inspection fee, technician expertise and ratings shown before booking, and an accountable booking record, rather than on breadth of services.</p>
+    <p class="note">Limitations: competitor pricing is from 2023 and may have changed. Brand service centres and informal technicians were not assessed.</p>
+
+    <h2 id="pf-users">Users</h2>
+    <p>The MVP serves two sides of one transaction. Both personas are working hypotheses built from informal conversations and secondary research, not validated segments.</p>
+    <div class="grid-2">
+      <article class="card">
+        <span class="tag">Customer</span>
+        <h3>Ada, 32, bank marketer</h3>
+        <ul>
+          <li>Leaves home early, returns late, and cannot spare a day to carry a laptop or printer to a repair shop.</li>
+          <li>Finds services today by asking colleagues in WhatsApp groups.</li>
+          <li>Has been burned by unreliable technicians and surprise prices, so wants reviews and a clear fee before committing.</li>
+          <li>Comfortable paying online and using apps daily.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag">Technician</span>
+        <h3>Musa, 26, electronics technician</h3>
+        <ul>
+          <li>Four years of experience repairing laptops and small electronics; works alone.</li>
+          <li>Income is irregular and depends on walk-ins and referrals in a small area.</li>
+          <li>Wants customers beyond his neighbourhood, a visible track record, and prompt payment.</li>
+          <li>Comfortable with WhatsApp, Instagram and simple web tools.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2 id="pf-research">Research</h2>
+    <p>The evidence is early-stage and qualitative. It is enough to shape an MVP, not to size a market.</p>
+    <ul>
+      <li><strong>Customer conversations:</strong> 10 informal conversations with busy professionals in Lagos about finding and booking repairs. They were not recorded, so the findings are themes rather than quantified results.</li>
+      <li><strong>Secondary research:</strong> competitor review, press coverage of home-service startups, and online discussions among Nigerian technicians on WhatsApp and Facebook groups.</li>
+    </ul>
+    <h3 style="margin-top:1.5rem">What the research says</h3>
+    <ol>
+      <li><strong>Trust:</strong> customers hesitate to hand a device to a technician they do not know.</li>
+      <li><strong>Response time:</strong> customers want a quick reply and clear updates once they book.</li>
+      <li><strong>Price clarity:</strong> customers want to understand the cost before work begins.</li>
+      <li><strong>Technician side (secondary research only, so a hypothesis):</strong> steady jobs and dependable payment are likely the main priorities.</li>
+    </ol>
+    <h3 style="margin-top:1.5rem">Not yet validated</h3>
+    <ul>
+      <li>Whether customers will pay an upfront inspection fee.</li>
+      <li>Whether enough qualified technicians will join and accept jobs through a browser-based product.</li>
+      <li>How many repair jobs per technician per week the platform can realistically supply.</li>
+    </ul>
+
+    <h2 id="pf-scope">MVP scope</h2>
+    <p>The MVP delivers one complete loop in Lagos: a customer describes a faulty device, picks a technician, pays an inspection fee, and confirms the job when it is done. It ships as a PWA, so people open it in a browser and add it to the home screen with no app-store download.</p>
+    <h3>In scope</h3>
+    <ol>
+      <li><strong>Public landing page:</strong> explains the service, with FAQs, terms and privacy policy.</li>
+      <li><strong>Customer dashboard:</strong> the customer enters the device to be repaired. Small devices only (TVs, printers, computers), with an estimate and device type shown under each listing.</li>
+      <li><strong>Account creation:</strong> sign-up with Google, or with a one-time password sent by email.</li>
+      <li><strong>Technician discovery:</strong> search for technicians near the customer (location set to Lagos). After a short loading indicator, profiles appear ordered by expertise level. Selecting one shows a short bio with ratings and reviews.</li>
+      <li><strong>Selection and payment:</strong> once the chosen technician confirms, the customer pays an inspection fee through a payment gateway, with bank transfer as a fallback.</li>
+      <li><strong>Technician dashboard:</strong> a queue of repair requests, with jobs chosen by skill. A short text box describes each technician's expertise.</li>
+      <li><strong>Support and notifications:</strong> access to customer support and core email notifications.</li>
+      <li><strong>Admin dashboard:</strong> lets the team oversee customer and technician interactions.</li>
+      <li><strong>Job completion:</strong> the customer can mark a job as completed or satisfied.</li>
+    </ol>
+    <h3 style="margin-top:1.5rem">Not in the MVP</h3>
+    <ul>
+      <li>Large appliances and heavy machinery, including refrigerators.</li>
+      <li>Cities beyond Lagos.</li>
+      <li>A native mobile app.</li>
+      <li>Live technician tracking and in-app chat.</li>
+    </ul>
+    <p class="note">These are deferred to keep the first release small enough to build, test and learn from quickly.</p>
+
+    <h2 id="pf-stories">User stories</h2>
+    <p>Four must-have stories cover the core loop, two for each side of the marketplace.</p>
+    <div class="stack">
+      <article class="card">
+        <span class="tag">Must have</span><span class="tag">Customer</span>
+        <h3>Choose a technician I can trust</h3>
+        <p>As a customer, I want to enter my faulty device and compare nearby technicians, so that I can pick one I trust.</p>
+        <div class="crit"><p class="crit-label">Acceptance criteria</p>
+          <ul>
+            <li>I can enter the device type and describe the fault.</li>
+            <li>Results show each technician's name, expertise level, rating and review count.</li>
+            <li>Selecting a technician opens a short bio and their reviews.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="tag">Must have</span><span class="tag">Customer</span>
+        <h3>Pay the inspection fee with confidence</h3>
+        <p>As a customer, I want to pay the inspection fee only after my chosen technician confirms, so that the booking is committed on both sides.</p>
+        <div class="crit"><p class="crit-label">Acceptance criteria</p>
+          <ul>
+            <li>Payment is requested only after the technician confirms the request.</li>
+            <li>The fee amount is shown before I pay.</li>
+            <li>If payment fails, I see a clear error and can retry or switch to bank transfer.</li>
+            <li>I receive an email confirming the booking.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="tag">Must have</span><span class="tag">Technician</span>
+        <h3>Find jobs that fit my skills</h3>
+        <p>As a technician, I want to see repair requests that match my skills, so that I only take jobs I can complete.</p>
+        <div class="crit"><p class="crit-label">Acceptance criteria</p>
+          <ul>
+            <li>My dashboard lists open requests with device type, fault description and area.</li>
+            <li>I can accept or decline each request.</li>
+            <li>Accepting a request notifies the customer.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="tag">Must have</span><span class="tag">Technician</span>
+        <h3>Show my expertise</h3>
+        <p>As a technician, I want to describe my skills on my profile, so that customers can judge my expertise before booking.</p>
+        <div class="crit"><p class="crit-label">Acceptance criteria</p>
+          <ul>
+            <li>I can write a short description of my skills and edit it later.</li>
+            <li>My profile text appears in customer search results and on my profile page, alongside any ratings and reviews.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h2 id="pf-metrics">Success metrics</h2>
+    <p>The MVP succeeds if customers and technicians complete the full loop at all. These are planning assumptions for the first three months after launch, to be reset once real data exists.</p>
+    <ul class="rows">
+      <li><strong>Active technicians onboarded</strong><span class="val">Target: 20</span><br><span class="muted">Whether supply is enough to answer requests.</span></li>
+      <li><strong>Repair requests submitted</strong><span class="val">Target: 100</span><br><span class="muted">Whether customers want the service.</span></li>
+      <li><strong>Requests confirmed by a technician</strong><span class="val">Target: 50% or more</span><br><span class="muted">Whether supply and demand match.</span></li>
+      <li><strong>Confirmed requests paid</strong><span class="val">Target: 60% or more</span><br><span class="muted">Whether customers accept the inspection fee.</span></li>
+      <li><strong>Paid jobs marked completed or satisfied</strong><span class="val">Target: 70% or more</span><br><span class="muted">Whether the outcome builds trust.</span></li>
+    </ul>
+
+    <h2 id="pf-decisions">Key decisions and trade-offs</h2>
+    <p>Each decision favours a fast, testable first release over completeness.</p>
+    <div class="stack">
+      <article class="card">
+        <h3>PWA first, native app later</h3>
+        <p><strong>Why:</strong> no download or app-store wait, faster to build, lower data cost and easier sign-up.</p>
+        <p><strong>Trade-off:</strong> less app-like feel and limited push notifications, so email carries notifications at first.</p>
+      </article>
+      <article class="card">
+        <h3>Ratings and visible expertise first, full ID checks later</h3>
+        <p><strong>Why:</strong> technicians can join in minutes, and real job feedback builds trust quickly.</p>
+        <p><strong>Trade-off:</strong> a small early risk of bad actors, managed through admin oversight.</p>
+      </article>
+      <article class="card">
+        <h3>Small devices only</h3>
+        <p><strong>Why:</strong> keeps the first release focused and easier for technicians to handle.</p>
+        <p><strong>Trade-off:</strong> misses demand for larger appliances until later phases.</p>
+      </article>
+      <article class="card">
+        <h3>Inspection fee paid after the technician confirms</h3>
+        <p><strong>Why:</strong> commits the customer and compensates the technician for the visit.</p>
+        <p><strong>Trade-off:</strong> may deter some customers, so conversion to payment is a tracked metric.</p>
+      </article>
+      <article class="card">
+        <h3>Lagos only</h3>
+        <p><strong>Why:</strong> builds technician supply and trust in one place before expanding.</p>
+        <p><strong>Trade-off:</strong> limits early reach.</p>
+      </article>
+    </div>
+
+    <h2 id="pf-risks">Failure scenarios and risks</h2>
+    <p>The riskiest moments are where money changes hands and where a technician fails to show.</p>
+    <ul class="rows">
+      <li><strong>No technician confirms within 10 minutes</strong><span class="muted">Notify the customer and suggest other technicians.</span></li>
+      <li><strong>Payment fails</strong><span class="muted">Show a clear error with retry and a bank transfer fallback.</span></li>
+      <li><strong>Payment succeeds but the booking is not created</strong><span class="muted">Retry automatically, otherwise refund within 24 hours.</span></li>
+      <li><strong>Technician cancels after confirming</strong><span class="muted">Notify the customer and offer to rematch or refund the inspection fee.</span></li>
+      <li><strong>Customer disputes the outcome</strong><span class="muted">Customer support reviews the case, with admin visibility of the job history.</span></li>
+      <li><strong>Fraud is reported against a technician</strong><span class="muted">Admin suspends the account pending review.</span></li>
+    </ul>
+    <h3 style="margin-top:1.5rem">Main product risks</h3>
+    <ul>
+      <li><strong>Thin technician supply:</strong> too few technicians would leave requests unanswered. Mitigation: recruit through the technician side first and track confirmation rate.</li>
+      <li><strong>Trust at first use:</strong> new customers hesitate to pay a new platform. Mitigation: visible ratings, a clear fee and a simple completion confirmation.</li>
+      <li><strong>Browser limits:</strong> a PWA has weaker notifications than a native app. Mitigation: email notifications now, and a native app once demand is proven.</li>
+    </ul>
+
+    <h2>Assumptions and next steps</h2>
+    <p><strong>Assumptions to test:</strong> customers will pay an upfront inspection fee to book a technician they have not used; qualified technicians will join and respond through a browser-based product; and the repair-over-replacement logic holds for TVs, printers and computers.</p>
+    <ol>
+      <li>Run a structured survey with customers and technicians to test those assumptions.</li>
+      <li>Test the booking flow with a prototype before building, and settle the inspection fee level and how the repair price is agreed after inspection.</li>
+      <li>Use the first month of live data to reset the success-metric targets.</li>
+    </ol>
+    <a class="back" href="#/">Back to home</a>
+  </div>
+</section>
+
+<!-- ============ EDUCENTA ============ -->
+<section class="view" data-view="educenta" aria-label="Educenta case study">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Educenta</h1>
+      <p class="lead">Helps university students find videos and playlists that match their own course materials, so they spend less time searching and more time learning.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo: problem, research, case study and prototype</dd></div>
+        <div><dt>Timeline</dt><dd>January to March 2026</dd></div>
+        <div><dt>Research</dt><dd>10 student interviews across 4 disciplines</dd></div>
+        <div><dt>Status</dt><dd>Prototype built in Lovable; usability testing planned</dd></div>
+      </dl>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="https://educenta-learn-assist.lovable.app" rel="noopener">Open the prototype</a>
+      </div>
+      <nav class="jump" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#/educenta" data-jump="ed-problem">Problem</a></li>
+          <li><a href="#/educenta" data-jump="ed-research">Research</a></li>
+          <li><a href="#/educenta" data-jump="ed-solution">Solution</a></li>
+          <li><a href="#/educenta" data-jump="ed-compete">Competition</a></li>
+          <li><a href="#/educenta" data-jump="ed-mvp">MVP</a></li>
+          <li><a href="#/educenta" data-jump="ed-stories">User stories</a></li>
+          <li><a href="#/educenta" data-jump="ed-kpis">KPIs</a></li>
+          <li><a href="#/educenta" data-jump="ed-roadmap">Roadmap</a></li>
+          <li><a href="#/educenta" data-jump="ed-risks">Risks</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <h2 id="ed-problem">Problem</h2>
+    <p>University students often struggle to understand difficult course concepts because the resources they turn to are not always aligned with their course content or explained in a way they can easily follow. They search across multiple sources, spend extra time, or eventually resort to cramming.</p>
+    <p><strong>Target users:</strong> university students who use digital learning tools to supplement their coursework but struggle to find explanations that match what they are being taught.</p>
+    <h3 style="margin-top:1.5rem">Pain points</h3>
+    <div class="grid-2">
+      <article class="card"><h3>Poor alignment</h3><p>External videos may explain the same concept differently from the approach or scope used in the student's course.</p></article>
+      <article class="card"><h3>Hard to follow</h3><p>Accent, vocabulary or the way a concept is presented can make a relevant resource difficult to follow.</p></article>
+      <article class="card"><h3>No way to ask</h3><p>Most video resources offer no direct way to ask follow-up questions.</p></article>
+      <article class="card"><h3>Too many options</h3><p>Students find several resources on the same topic but struggle to identify the one that fits their needs.</p></article>
+    </div>
+
+    <h2 id="ed-research">Research</h2>
+    <p><strong>Method:</strong> semi-structured interviews with 10 university students across Public Administration, Accounting/Banking, Chemistry and Biochemistry.</p>
+    <p><strong>Objective:</strong> understand how students seek help when they do not understand course concepts, and what makes existing learning resources difficult to use.</p>
+    <h3 style="margin-top:1.5rem">Key findings</h3>
+    <ol>
+      <li><strong>Students already combine several sources.</strong> They described using friends and study groups, self-study, AI tools and YouTube when lectures leave them confused.</li>
+      <li><strong>Course alignment is the recurring problem.</strong> Accounting students said AI-generated explanations and calculations sometimes differed from the method and format they were taught. Science students lost time on YouTube videos whose outline differed from their course. Two other students found videos on the topic that did not match what they were being taught.</li>
+      <li><strong>Finding an explanation is not the same as understanding it.</strong> One student said an accent made an explanation hard to follow. Another found explanations difficult because they used approaches different from what they had learned.</li>
+      <li><strong>Students want a more connected, interactive experience.</strong> One student preferred a structured playlist where related topics follow one another instead of choosing from many disconnected videos. Students also valued being able to ask questions and get clarification.</li>
+    </ol>
+
+    <h2 id="ed-solution">Solution and value proposition</h2>
+    <p>Educenta lets students provide their course content, learning materials or a specific topic they are struggling with. It uses that context to filter relevant educational videos and playlists, narrowing a broad set of resources to a small selection that closely matches what the student needs to learn.</p>
+    <p><strong>Value proposition.</strong> YouTube and Google find content about a topic. ChatGPT can explain a concept, but students still need to judge whether the explanation fits their coursework. Educenta focuses on the gap between a student's course context and the resources available online.</p>
+    <h3 style="margin-top:1.5rem">User journey</h3>
+    <ol class="steps">
+      <li><strong>Enter Educenta.</strong> The student opens the platform.</li>
+      <li><strong>Provide learning context.</strong> The student enters a topic or provides course material or an outline.</li>
+      <li><strong>Match relevant content.</strong> The platform analyses the context and filters videos and playlists for relevance.</li>
+      <li><strong>Review recommendations.</strong> The student sees a small selection of relevant videos and playlists.</li>
+      <li><strong>Select a resource.</strong> The student chooses a recommendation and starts learning.</li>
+    </ol>
+
+    <h2 id="ed-compete">Competitive landscape</h2>
+    <p>Students already have several ways to study a topic. None of the options reviewed is built around finding existing videos that fit a specific course outline.</p>
+    <div class="stack">
+      <article class="card">
+        <h3>YouTube and Google</h3>
+        <p>Search all public videos by topic.</p>
+        <p class="meta" style="margin-bottom:0">Gap: no awareness of the student's course scope or outline.</p>
+      </article>
+      <article class="card">
+        <h3>ChatGPT and other AI chat tools</h3>
+        <p>Explain a concept on request.</p>
+        <p class="meta" style="margin-bottom:0">Gap: explanations can differ from the method taught, as accounting students reported, so the student must judge the fit.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://edu.google.com/ai-notebooklm/" rel="noopener">NotebookLM</a></h3>
+        <p>Lets students upload course materials and generate study guides, quizzes, flashcards and audio or video overviews from those sources.</p>
+        <p class="meta" style="margin-bottom:0">Gap: generates new explanations from the student's own materials rather than finding existing videos by other educators.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://www.connectingafrica.com/skills-and-training/hot-startup-of-the-month-nigeria-s-cubbes" rel="noopener">Cubbes</a></h3>
+        <p>Lagos-based AI study platform for university students, with study tools and digitised resources aligned to Nigerian course outlines.</p>
+        <p class="meta" style="margin-bottom:0">Gap: a broader study platform; matching external videos to a course is not described as its focus.</p>
+      </article>
+    </div>
+    <p style="margin-top:1.25rem"><strong>What this means.</strong> Educenta's narrow job is discovery: finding existing videos from other educators that match a course outline. The main threat is tools like NotebookLM that generate explanations directly from a student's own materials. Whether students prefer curated human explanations over generated ones is untested, so the first usability test should compare Educenta against both a normal YouTube search and an AI tool.</p>
+
+    <h2 id="ed-mvp">MVP and priorities</h2>
+    <p>The MVP uses a student's course materials or topic to filter and recommend a small selection of relevant educational videos and playlists from external sources.</p>
+    <div class="stack">
+      <article class="card"><span class="tag">Must have</span><h3>Course material or topic input</h3><p>The entry point to the core experience.</p></article>
+      <article class="card"><span class="tag">Must have</span><h3>Video matching and filtering</h3><p>The core product value.</p></article>
+      <article class="card"><span class="tag">Must have</span><h3>Video and playlist display</h3><p>Students need to consume the matched content.</p></article>
+      <article class="card"><span class="tag">Should have</span><h3>Relevance status and notes</h3><p>Shows why each resource was selected, but is not core.</p></article>
+      <article class="card"><span class="tag">Could have</span><h3>Post-video suggestions</h3><p>Useful for continuity, not necessary to validate the idea.</p></article>
+      <article class="card"><span class="tag">Could have</span><h3>Save for later</h3><p>Convenient, but not needed to test relevance.</p></article>
+    </div>
+
+    <h2 id="ed-stories">User stories</h2>
+    <div class="stack">
+      <article class="card"><span class="tag">Student</span><p>As a university student, I want to upload my course materials or enter a topic, so that Educenta can identify relevant learning resources.</p></article>
+      <article class="card"><span class="tag">Student</span><p>As a university student, I want to see videos and playlists ranked by relevance to my course materials, so that I can quickly choose an appropriate resource.</p></article>
+      <article class="card"><span class="tag">Student</span><p>As a university student, I want to open a recommended video or playlist directly, so that I can start learning straight away.</p></article>
+      <article class="card"><span class="tag">Student</span><p>As a university student, I want to adjust my search when the recommendations are not relevant, so that I can refine the results.</p></article>
+      <article class="card"><span class="tag">Student</span><p>As a university student, I want to see a relevance marker, so that I can tell which content is closest to what I entered.</p></article>
+      <article class="card"><span class="tag">Student</span><span class="tag">Could have</span><p>As a university student, I want to save videos or playlists for later, so that I can return to them when I am ready to study.</p></article>
+    </div>
+
+    <h2 id="ed-kpis">KPIs</h2>
+    <p>Targets will be set after the first usability test gives a baseline.</p>
+    <ul class="rows">
+      <li><strong>Recommendation relevance rate</strong><span class="muted">Share of recommended videos students consider aligned with their submitted course material.</span></li>
+      <li><strong>Recommendation satisfaction rate</strong><span class="muted">Share of students who rate their results as useful.</span></li>
+      <li><strong>Resource selection rate</strong><span class="muted">Share of searches where a student selects at least one recommendation.</span></li>
+      <li><strong>Time to resource selection</strong><span class="muted">Average time from submitting a topic or material to selecting a resource.</span></li>
+    </ul>
+
+    <h2 id="ed-roadmap">Roadmap</h2>
+    <div class="stack">
+      <article class="card"><h3>Phase 1: MVP</h3><p class="meta">Validate course-aligned discovery</p><p>Students submit course materials or topics and receive a small set of ranked, relevant videos and playlists.</p></article>
+      <article class="card"><h3>Phase 2: Improve</h3><p class="meta">Relevance and learning experience</p><p>Add relevance explanations, better filtering and stronger playlist organisation, using student feedback.</p></article>
+      <article class="card"><h3>Phase 3: Expand</h3><p class="meta">Broader learning support</p><p>Explore interactive follow-up questions, personalised support and course-specific tutors or content creators.</p></article>
+    </div>
+
+    <h2 id="ed-risks">Risks and assumptions</h2>
+    <ul class="rows">
+      <li><strong>Uploaded documents cannot be interpreted accurately</strong><span class="muted">Allow manual input or search as a fallback.</span></li>
+      <li><strong>Some topics have limited suitable content</strong><span class="muted">Allow broader matching and clearly communicate relevance.</span></li>
+      <li><strong>Students keep using their existing search methods</strong><span class="muted">Show source and channel information, then add relevance explanations and feedback.</span></li>
+      <li><strong>Recommendations are no better than normal search</strong><span class="muted">Run usability tests comparing Educenta with students' existing YouTube workflow.</span></li>
+    </ul>
+    <p><strong>Assumptions:</strong> relevant external resources exist; students value course-aligned discovery; course materials give enough context to match against.</p>
+    <a class="back" href="#/">Back to home</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Augustine Njoku, Lagos, Nigeria. <a href="mailto:njokuaugustine223@gmail.com">njokuaugustine223@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var titles = {
+    'home': 'Augustine Njoku | Product Manager',
+    'pick-and-fix': 'Pick-and-Fix case study | Augustine Njoku',
+    'educenta': 'Educenta case study | Augustine Njoku'
+  };
+  var homeAnchors = { projects: 1, experience: 1, contact: 1 };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function currentRoute() {
+    return (location.hash || '').replace(/^#\/?/, '').split('?')[0];
+  }
+
+  function show() {
+    var name = currentRoute() || 'home';
+    var anchor = null;
+    if (homeAnchors[name]) { anchor = name; name = 'home'; }
+    if (!titles[name]) { name = 'home'; }
+
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) {
+      views[i].classList.toggle('is-active', views[i].getAttribute('data-view') === name);
+    }
+    var links = document.querySelectorAll('[data-nav]');
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute('data-nav') === name) { links[j].setAttribute('aria-current', 'page'); }
+      else { links[j].removeAttribute('aria-current'); }
+    }
+    document.title = titles[name];
+
+    if (anchor) {
+      var el = document.getElementById(anchor);
+      if (el) { el.scrollIntoView(); }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  window.addEventListener('hashchange', show);
+  show();
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-jump]') : null;
+    if (!t) { return; }
+    e.preventDefault();
+    var el = document.getElementById(t.getAttribute('data-jump'));
+    if (el) { el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); }
+  });
+})();
+
+(function () {
+  var c = document.getElementById('net');
+  if (!c || !c.getContext) { return; }
+  var ctx = c.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var light = window.matchMedia('(prefers-color-scheme: light)');
+  var w = 0, h = 0, nodes = [], raf = 0, lastW = 0;
+
+  function accentRgb() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    var m = /^#([0-9a-f]{6})$/i.exec(v);
+    if (!m) { return '77,148,255'; }
+    var n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+  }
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight; lastW = w;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.min(50, Math.round(w * h / 24000));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({ x: Math.random() * w, y: Math.random() * h,
+                   vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16 });
+    }
+  }
+
+  function draw(move) {
+    ctx.clearRect(0, 0, w, h);
+    var col = accentRgb();
+    var a = light.matches ? 0.2 : 0.32;
+    var i, j, n, m, dx, dy, d;
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      if (move) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) { n.vx *= -1; }
+        if (n.y < 0 || n.y > h) { n.vy *= -1; }
+      }
+      for (j = i + 1; j < nodes.length; j++) {
+        m = nodes[j]; dx = n.x - m.x; dy = n.y - m.y; d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 140) {
+          ctx.strokeStyle = 'rgba(' + col + ',' + ((1 - d / 140) * a).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + col + ',' + (a + 0.18).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(n.x, n.y, 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function loop() { draw(true); raf = requestAnimationFrame(loop); }
+  function start() {
+    cancelAnimationFrame(raf);
+    if (reduce.matches) { draw(false); } else { loop(); }
+  }
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) { size(); start(); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { cancelAnimationFrame(raf); } else { start(); }
+  });
+  size(); start();
+})();
+</script>
+</body>
+</html>
